@@ -17,7 +17,7 @@ products.forEach((product) => {
         ${product.name}
       </div>
 
-      <div     class="product-rating-container">
+      <div class="product-rating-container">
         <img class="product-rating-stars"
           src="images/ratings/rating-${product.rating.stars*10}.png">
         <div class="product-rating-count link-primary">
@@ -30,7 +30,7 @@ products.forEach((product) => {
       </div> 
 
       <div class="product-quantity-container">
-        <select>
+        <select class="js-quantity-selector-${product.id}">
           <option selected value="1">1</option>
           <option value="2">2</option>
           <option value="3">3</option>
@@ -60,18 +60,21 @@ products.forEach((product) => {
 }
 );
 
-
 document.querySelector('.js-products-grid')
   .innerHTML = productsHTML;
+
 //make it interactiv
 
 document.querySelectorAll('.js-add-to-cart')
   .forEach((button) => {
     
     button.addEventListener('click', () => {
-
+    
         //nedo the ids
       productId = button.dataset.productId;
+
+      //loking for the selected nb
+      let valSelcted = document.querySelector(`.js-quantity-selector-${productId}`);
 
       let matchingItem;
 
@@ -82,16 +85,17 @@ document.querySelectorAll('.js-add-to-cart')
           matchingItem = item;
         }
       });
+
       //adding to the car (array'cart.js')
       if(matchingItem){
-        matchingItem.quantity += 1;
+        matchingItem.quantity += Number(valSelcted.value);
       } else {
         cart.push({
           productId: productId,
-          quantity: 1
+          quantity: Number(valSelcted.value)
         });
       }
-
+      
     //the cart quantity
      //calculate the quantity
       let cartQuantity = 0;
