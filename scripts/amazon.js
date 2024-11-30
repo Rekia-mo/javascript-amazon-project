@@ -1,8 +1,9 @@
+import{cart} from '../data/cart.js';
 //save the data in a data structur(arr , obj) from the data file
 
 //generat the html by looping throw the array
 //najam30 fih all the html
-const cart =[];
+
 let productsHTML =  '';
 products.forEach((product) => {
   
