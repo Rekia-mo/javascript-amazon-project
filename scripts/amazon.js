@@ -2,6 +2,7 @@
 
 //generat the html by looping throw the array
 //najam30 fih all the html
+const cart =[];
 let productsHTML =  '';
 products.forEach((product) => {
   
@@ -46,7 +47,8 @@ products.forEach((product) => {
 
       <div class="product-spacer"></div>
 
-      <div class="added-to-cart">
+      <div class="added-to-cart js-added-to-cart-${product.id}">
+      
         <img src="images/icons/checkmark.png">
         Added
       </div>
@@ -71,7 +73,8 @@ document.querySelectorAll('.js-add-to-cart')
     button.addEventListener('click', () => {
     
         //nedo the ids
-      productId = button.dataset.productId;
+      /*const productId = button.dataset.productId;*/
+      const {productId} = button.dataset;
 
       //loking for the selected nb
       let valSelcted = document.querySelector(`.js-quantity-selector-${productId}`);
@@ -91,8 +94,10 @@ document.querySelectorAll('.js-add-to-cart')
         matchingItem.quantity += Number(valSelcted.value);
       } else {
         cart.push({
-          productId: productId,
-          quantity: Number(valSelcted.value)
+          /*productId: productId*/
+          productId,
+          /*quantity: Number(valSelcted.value)*/
+          quantity: +valSelcted.value
         });
       }
       
@@ -107,6 +112,15 @@ document.querySelectorAll('.js-add-to-cart')
       document.querySelector('.js-cart-quantity')
         .innerHTML = cartQuantity;
 
+    //the addede message
+      const addedMessage = document.querySelector(`.js-added-to-cart-${productId}`);
+
+      addedMessage.classList.add('added-to-cart-visible');
+
+      timeoutId = setTimeout(()=>{
+        addedMessage.classList.remove('added-to-cart-visible');
+      },2000);
+    
     });
 });
 
