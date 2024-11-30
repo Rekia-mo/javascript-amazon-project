@@ -1,4 +1,5 @@
 import{cart} from '../data/cart.js';
+import{products} from '../data/products.js';
 //save the data in a data structur(arr , obj) from the data file
 
 //generat the html by looping throw the array
