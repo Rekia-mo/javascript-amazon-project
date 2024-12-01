@@ -1,5 +1,6 @@
-import{cart} from '../data/cart.js';
+import{cart,addToCart} from '../data/cart.js';
 import{products} from '../data/products.js';
+
 //save the data in a data structur(arr , obj) from the data file
 
 //generat the html by looping throw the array
@@ -67,61 +68,42 @@ products.forEach((product) => {
 document.querySelector('.js-products-grid')
   .innerHTML = productsHTML;
 
+  function updateCartQuantity(){
+    //calculate the quantity
+    let cartQuantity = 0;
+    cart.forEach((item)=>{
+      cartQuantity += item.quantity;
+    })
+
+   //put the quantity on the page (DOM)
+    document.querySelector('.js-cart-quantity')
+      .innerHTML = cartQuantity;
+  }
+
+  function addedMessage(productId){
+    const addedMessage = document.querySelector(`.js-added-to-cart-${productId}`);
+
+      addedMessage.classList.add('added-to-cart-visible');
+
+      setTimeout(()=>{
+        addedMessage.classList.remove('added-to-cart-visible');
+      },2000);
+  }
+
 //make it interactiv
 
 document.querySelectorAll('.js-add-to-cart')
   .forEach((button) => {
-    
     button.addEventListener('click', () => {
-    
         //nedo the ids
       /*const productId = button.dataset.productId;*/
       const {productId} = button.dataset;
 
-      //loking for the selected nb
-      let valSelcted = document.querySelector(`.js-quantity-selector-${productId}`);
-
-      let matchingItem;
-
-    //add to cart 
-      //with cheking if ixst allredy or not
-      cart.forEach((item)=>{
-        if(productId === item.productId){
-          matchingItem = item;
-        }
-      });
-
-      //adding to the car (array'cart.js')
-      if(matchingItem){
-        matchingItem.quantity += Number(valSelcted.value);
-      } else {
-        cart.push({
-          /*productId: productId*/
-          productId,
-          /*quantity: Number(valSelcted.value)*/
-          quantity: +valSelcted.value
-        });
-      }
-      
-    //the cart quantity
-     //calculate the quantity
-      let cartQuantity = 0;
-      cart.forEach((item)=>{
-        cartQuantity += item.quantity;
-      })
-
-     //put the quantity on the page (DOM)
-      document.querySelector('.js-cart-quantity')
-        .innerHTML = cartQuantity;
-
-    //the addede message
-      const addedMessage = document.querySelector(`.js-added-to-cart-${productId}`);
-
-      addedMessage.classList.add('added-to-cart-visible');
-
-      timeoutId = setTimeout(()=>{
-        addedMessage.classList.remove('added-to-cart-visible');
-      },2000);
+      addToCart(productId);
+      //the cart quantity
+      updateCartQuantity();
+      //the addede message
+      addedMessage(productId);
     
     });
 });
