@@ -1,20 +1,5 @@
 export const products = [
   {
-    id: "id1",
-    image: "images/products/umbrella.jpg",
-    name: "umbrella",
-    rating: {
-      stars: 3,
-      count: 50
-    },
-    priceCents: 500,
-    keywords: [
-      "socks",
-      "sports",
-      "apparel"
-    ]
-  },
-  {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
     image: "images/products/athletic-cotton-socks-6-pairs.jpg",
     name: "Black and Gray Athletic Cotton Socks - 6 Pairs",

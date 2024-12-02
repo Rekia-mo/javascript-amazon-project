@@ -71,8 +71,8 @@ document.querySelector('.js-products-grid')
   function updateCartQuantity(){
     //calculate the quantity
     let cartQuantity = 0;
-    cart.forEach((item)=>{
-      cartQuantity += item.quantity;
+    cart.forEach((cartItem)=>{
+      cartQuantity += cartItem.quantity;
     })
 
    //put the quantity on the page (DOM)
