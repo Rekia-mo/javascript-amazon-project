@@ -1,4 +1,4 @@
-import{cart,addToCart} from '../data/cart.js';
+import{cart,addToCart, updateCartQuantity} from '../data/cart.js';
 import{products} from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
 //save the data in a data structur(arr , obj) from the data file
@@ -68,17 +68,12 @@ products.forEach((product) => {
 document.querySelector('.js-products-grid')
   .innerHTML = productsHTML;
 
-  function updateCartQuantity(){
-    //calculate the quantity
-    let cartQuantity = 0;
-    cart.forEach((cartItem)=>{
-      cartQuantity += cartItem.quantity;
-    })
-
-   //put the quantity on the page (DOM)
-    document.querySelector('.js-cart-quantity')
-      .innerHTML = cartQuantity;
-  }
+ //calculate the quantity
+    //in cart.js
+  //put the quantity on the page (DOM)
+  document.querySelector('.js-cart-quantity')
+    .innerHTML = updateCartQuantity();
+  
 
   function addedMessage(productId){
     const addedMessage = document.querySelector(`.js-added-to-cart-${productId}`);
@@ -101,7 +96,8 @@ document.querySelectorAll('.js-add-to-cart')
 
       addToCart(productId);
       //the cart quantity
-      updateCartQuantity();
+      document.querySelector('.js-cart-quantity')
+       .innerHTML = updateCartQuantity();
       //the addede message
       addedMessage(productId);
     

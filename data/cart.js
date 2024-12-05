@@ -56,5 +56,27 @@ export function remouveFromCart(productId){
   cart = newCart;
 
   saveToStorege();
-}
+};
+
+//calsulat the nb of the items in the cart
+export function updateCartQuantity(){
+  //calculat the quantity
+  let cartQuantity = 0;
+  cart.forEach((cartItem)=>{
+    cartQuantity += cartItem.quantity;
+  })
+  return cartQuantity;
+};
+
+//find the maching productid in the cart and update the quantity
+export function updateQuantity(productId, newQuantity){
+  let matchingItem;
+        cart.forEach((cartItem)=>{
+          if(productId === cartItem.productId){
+            matchingItem = cartItem;
+          }
+      });
+
+      matchingItem.quantity = newQuantity;
+};
  
