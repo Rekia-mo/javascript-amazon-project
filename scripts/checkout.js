@@ -7,9 +7,7 @@ import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js';
 import {deliveryOptions} from '../data/deliveryOptions.js';
 hello();
 
-const todatday = dayjs();
-const deliveryDate = todatday.add(7,'days');
-console.log(deliveryDate.format('dddd, MMMM D'));
+
 //generat HTML
 
 let cartSummaryHTML = '';
@@ -23,35 +21,35 @@ cart.forEach((cartItem)=>{
       matchingProduct = product;
     };
   });
-  
-/*const deliveryOptionId = cartItem.deliveryOptionId;
+
+const deliveryOptionId = cartItem.deliveryOptionId;//the damned "s"
+
+console.log(cartItem);
 
 //the date in the top
 let deliveryOption;
-
 //looking for the option selected in the deliveryoptin DS
 
 deliveryOptions.forEach((Option)=>{
   if(Option.id === deliveryOptionId){
     deliveryOption = Option;
-  } else {
-    console.warn('not founded')
   }
 });
 
 //calculate the date
 const today = dayjs();
-    const deliveryDate = today.add(
-      deliveryOption.deliveryDays,'days'
-    );
-    const dateString = deliveryDate.format(
-      'dddd, MMMM D'
-    );
-*/
+const deliveryDate = today.add(
+  deliveryOption.deliveryDays,'days'
+);
+  const dateString = deliveryDate.format(
+    'dddd, MMMM D'
+  );
+
+
   cartSummaryHTML += `
     <div class="cart-item-container js-cart-item-container-${matchingProduct.id} ">
       <div class="delivery-date">
-        Delivery date: "dd-mm-yy"
+        Delivery date: "${dateString}"
       </div>
 
       <div class="cart-item-details-grid">
@@ -99,9 +97,12 @@ const today = dayjs();
   `;
   
 });
+document.querySelector('.js-order-summary')
+    .innerHTML = cartSummaryHTML;
 
 function deliveryOptionsHTML(matchingProduct,cartItem){
   let html = '';
+  
   deliveryOptions.forEach((deliveryOption)=>{
   //calc the date
     const today = dayjs();
@@ -118,7 +119,7 @@ function deliveryOptionsHTML(matchingProduct,cartItem){
 
     const isChecked = deliveryOption.id === cartItem.deliveryOptionId;
 
-    html +=` 
+  html +=` 
     <div class="delivery-option js-delivery-option"
     data-product-id="${matchingProduct.id}"
     data-delivery-option-id="${deliveryOption.id}">
@@ -141,9 +142,13 @@ function deliveryOptionsHTML(matchingProduct,cartItem){
   return html;
 };
 
-
-document.querySelector('.js-order-summary')
-    .innerHTML = cartSummaryHTML;
+document.querySelectorAll('.js-delivery-option')
+  .forEach ((element)=>{
+    element.addEventListener('click',()=>{
+      const {productId, deliveryOptionId} = element.dataset;
+      updateDeliveryOption (productId,deliveryOptionId)
+    });
+  });
     
 //the delete link
 document.querySelectorAll('.js-delete-link')
@@ -214,14 +219,7 @@ document.querySelectorAll('.js-delete-link')
 document.querySelector('.js-return-to-home-link')
   .innerHTML = `${updateCartQuantity()} items`;
   
-//does not work :(
-document.querySelectorAll('.js-delivery-option')
-  .forEach ((element)=>{
-    const {productId, deliveryOptionId} = element.dataset;
-    element.addEventListener('click',()=>{
-      updateDeliveryOption (productId,deliveryOptionId)
-    });
-  });
+
 
 
 
