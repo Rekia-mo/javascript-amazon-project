@@ -5,92 +5,94 @@ import formatCurrency from '../utils/money.js';
 import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js';
 import {deliveryOptions , getDeliveryOption} from '../../data/deliveryOptions.js';
-import {renderpaymentSummary} from './paymentSummary.js'
+import {renderpaymentSummary} from './paymentSummary.js';
+import {renderCheckoutHeader} from './checkoutHeader.js';
 hello();
 
 export function renderOrderSummary(){
-
   //generat HTML
 
-  let cartSummaryHTML = '';
-  cart.forEach((cartItem)=>{
-    const productId = cartItem.productId;
+    let cartSummaryHTML = '';
+    cart.forEach((cartItem)=>{
+      const productId = cartItem.productId;
 
-    getProduct(productId);
-  const matchingProduct = getProduct(productId);
-  
-  const deliveryOptionId = cartItem.deliveryOptionId;//the damned "s"
-
-  console.log(cartItem);
-
-  //the date in the top
-  
-  //looking for the option selected in the deliveryoptin DS
-  const deliveryOption = getDeliveryOption(deliveryOptionId);
-  
-  //calculate the date
-  const today = dayjs();
-  const deliveryDate = today.add(
-    deliveryOption.deliveryDays,'days'
-  );
-    const dateString = deliveryDate.format(
-      'dddd, MMMM D'
-    );
-
-
-    cartSummaryHTML += `
-      <div class="cart-item-container js-cart-item-container-${matchingProduct.id} ">
-        <div class="delivery-date">
-          Delivery date: "${dateString}"
-        </div>
-
-        <div class="cart-item-details-grid">
-          <img class="product-image"
-            src="${matchingProduct.image}">
-
-          <div class="cart-item-details">
-            <div class="product-name">
-              "${matchingProduct.name}"
-            </div>
-            <div class="product-price">
-              "$${formatCurrency(matchingProduct.priceCents)}"
-            </div>
-            <div class="product-quantity">
-              <span>
-                Quantity: <span class="quantity-label js-quantity-label-${matchingProduct.id}">"${cartItem.quantity}"</span>
-              </span>
-
-              <span class="update-quantity-link link-primary js-update-quantity-link"
-              data-product-id="${matchingProduct.id}">
-              Update</span>
-
-                <input class="quantity-input js-quantity-input-${matchingProduct.id}"
-                      value="${cartItem.quantity}" min="1" max="10"  >
-
-                <span class="link-primary save-quantity-link js-save-quantity-link"
-                data-product-id="${matchingProduct.id}">
-                save</span>
-            
-              <span class="delete-quantity-link  link-primary js-delete-link"
-              data-product-id="${matchingProduct.id}">
-                Delete
-              </span>
-            </div>
-          </div>
-          <div class="delivery-options">
-            <div class="delivery-options-title">
-              Choose a delivery option:
-            </div>
-            ${deliveryOptionsHTML(matchingProduct,cartItem)}
-          </div>
-        </div>
-      </div>
-
-    `;
+      getProduct(productId);
+    const matchingProduct = getProduct(productId);
     
-  });
-  document.querySelector('.js-order-summary')
-      .innerHTML = cartSummaryHTML;
+    const deliveryOptionId = cartItem.deliveryOptionId;//the damned "s"
+
+    console.log(cartItem);
+
+    //the date in the top
+    
+    //looking for the option selected in the deliveryoptin DS
+    const deliveryOption = getDeliveryOption(deliveryOptionId);
+    
+    //calculate the date
+    const today = dayjs();
+    const deliveryDate = today.add(
+      deliveryOption.deliveryDays,'days'
+    );
+      const dateString = deliveryDate.format(
+        'dddd, MMMM D'
+      );
+
+
+      cartSummaryHTML += `
+        <div class="cart-item-container js-cart-item-container-${matchingProduct.id} ">
+          <div class="delivery-date">
+            Delivery date: "${dateString}"
+          </div>
+
+          <div class="cart-item-details-grid">
+            <img class="product-image"
+              src="${matchingProduct.image}">
+
+            <div class="cart-item-details">
+              <div class="product-name">
+                "${matchingProduct.name}"
+              </div>
+              <div class="product-price">
+                "$${formatCurrency(matchingProduct.priceCents)}"
+              </div>
+              <div class="product-quantity">
+                <span>
+                  Quantity: <span class="quantity-label js-quantity-label-${matchingProduct.id}">"${cartItem.quantity}"</span>
+                </span>
+
+                <span class="update-quantity-link link-primary js-update-quantity-link"
+                data-product-id="${matchingProduct.id}">
+                Update</span>
+
+                  <input class="quantity-input js-quantity-input-${matchingProduct.id}"
+                        value="${cartItem.quantity}" min="1" max="10"  >
+
+                  <span class="link-primary save-quantity-link js-save-quantity-link"
+                  data-product-id="${matchingProduct.id}">
+                  save</span>
+              
+                <span class="delete-quantity-link  link-primary js-delete-link"
+                data-product-id="${matchingProduct.id}">
+                  Delete
+                </span>
+              </div>
+            </div>
+            <div class="delivery-options">
+              <div class="delivery-options-title">
+                Choose a delivery option:
+              </div>
+              ${deliveryOptionsHTML(matchingProduct,cartItem)}
+            </div>
+          </div>
+        </div>
+
+      `;
+      
+    });
+    document.querySelector('.js-order-summary')
+        .innerHTML = cartSummaryHTML;
+  
+  
 
   function deliveryOptionsHTML(matchingProduct,cartItem){
     let html = '';
@@ -151,13 +153,14 @@ export function renderOrderSummary(){
         const productId = link.dataset.productId;
         remouveFromCart(productId);
 
-        //removing the html
+       /* //removing the html
         const container = document.querySelector(
           `.js-cart-item-container-${productId}`);
-        container.remove();
+        container.remove();*/
+        renderOrderSummary();
 
-        document.querySelector('.js-return-to-home-link')
-        .innerHTML = `${updateCartQuantity()} items`;
+        renderCheckoutHeader()
+
         renderpaymentSummary();
       });
     });
