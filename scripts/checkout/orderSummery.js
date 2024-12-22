@@ -158,10 +158,12 @@ export function renderOrderSummary(){
           `.js-cart-item-container-${productId}`);
         container.remove();*/
         renderOrderSummary();
-
-        renderCheckoutHeader()
-
+        
         renderpaymentSummary();
+
+        renderCheckoutHeader();
+
+       
       });
     });
 
