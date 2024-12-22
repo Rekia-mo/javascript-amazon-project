@@ -1,10 +1,11 @@
 //save data
 import {addToCart, cart, remouveFromCart, updateCartQuantity, updateQuantity, updateDeliveryOption} from '../../data/cart.js';
-import {products} from '../../data/products.js';
+import {products,getProduct} from '../../data/products.js';
 import formatCurrency from '../utils/money.js'; 
 import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js';
-import {deliveryOptions} from '../../data/deliveryOptions.js';
+import {deliveryOptions , getDeliveryOption} from '../../data/deliveryOptions.js';
+import {renderpaymentSummary} from './paymentSummary.js'
 hello();
 
 export function renderOrderSummary(){
@@ -15,28 +16,18 @@ export function renderOrderSummary(){
   cart.forEach((cartItem)=>{
     const productId = cartItem.productId;
 
-    let matchingProduct;
-    //lookint for the cart product in products basket
-    products.forEach((product)=>{
-      if (productId === product.id){
-        matchingProduct = product;
-      };
-    });
-
+    getProduct(productId);
+  const matchingProduct = getProduct(productId);
+  
   const deliveryOptionId = cartItem.deliveryOptionId;//the damned "s"
 
   console.log(cartItem);
 
   //the date in the top
-  let deliveryOption;
+  
   //looking for the option selected in the deliveryoptin DS
-
-  deliveryOptions.forEach((Option)=>{
-    if(Option.id === deliveryOptionId){
-      deliveryOption = Option;
-    }
-  });
-
+  const deliveryOption = getDeliveryOption(deliveryOptionId);
+  
   //calculate the date
   const today = dayjs();
   const deliveryDate = today.add(
@@ -149,6 +140,7 @@ export function renderOrderSummary(){
         const {productId, deliveryOptionId} = element.dataset;
         updateDeliveryOption (productId,deliveryOptionId);
         renderOrderSummary();
+        renderpaymentSummary();
       });
     });
       
@@ -166,6 +158,7 @@ export function renderOrderSummary(){
 
         document.querySelector('.js-return-to-home-link')
         .innerHTML = `${updateCartQuantity()} items`;
+        renderpaymentSummary();
       });
     });
 
@@ -178,6 +171,7 @@ export function renderOrderSummary(){
           const container = document.querySelector(`.js-cart-item-container-${productId}`);
 
           container.classList.add('is-editing-quantity');
+          renderpaymentSummary();
         });
       });
 
@@ -213,7 +207,7 @@ export function renderOrderSummary(){
           quantityLabel.innerHTML = newQuantity;
           document.querySelector('.js-return-to-home-link')
           .innerHTML = `${updateCartQuantity()} items`;
-        
+          renderpaymentSummary();
       });
     });
 
