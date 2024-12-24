@@ -21,7 +21,6 @@ export function renderOrderSummary(){
     
     const deliveryOptionId = cartItem.deliveryOptionId;//the damned "s"
 
-    console.log(cartItem);
 
     //the date in the top
     
