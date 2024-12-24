@@ -1,21 +1,26 @@
-export let cart = JSON.parse(localStorage.getItem('cart'));
+export let cart = [];
 
-if (!cart) {
-  cart = [{
-    productId:"e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
-    quantity: 1,
-    deliveryOptionId: '1'
-  },
-  {
-    productId:"15b6fc6f-327a-4ec4-896f-486349e85a3d",
-    quantity: 1,
-    deliveryOptionId: '2'
-    }
-  ];
-};
+loadFromStorage();
 
+export function loadFromStorage(){
+  let cart = JSON.parse(localStorage.getItem('cart'));
 
-function saveToStorege() {
+  if (!cart) {
+    cart = [{
+      productId:"e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+      quantity: 1,
+      deliveryOptionId: '1'
+    },
+    {
+      productId:"15b6fc6f-327a-4ec4-896f-486349e85a3d",
+      quantity: 1,
+      deliveryOptionId: '2'
+      }
+    ];
+  };
+}
+
+function saveToStorage() {
   localStorage.setItem('cart', JSON.stringify(cart));
 };
 
@@ -44,7 +49,7 @@ export function addToCart(productId){
       deliveryOptionId: '1'
     });
   };
-  saveToStorege();
+  saveToStorage();
 };
 
 //creat afunc to remouve a product frome the cart
@@ -58,7 +63,7 @@ export function remouveFromCart(productId){
   })
   cart = newCart;
 
-  saveToStorege();
+  saveToStorage();
 };
 
 //calsulat the nb of the items in the cart
@@ -95,5 +100,5 @@ export function updateDeliveryOption(productId,deliveryOptionId){
 
   matchingItem.deliveryOptionId = deliveryOptionId;
 
-  saveToStorege(); 
+  saveToStorage(); 
 };
