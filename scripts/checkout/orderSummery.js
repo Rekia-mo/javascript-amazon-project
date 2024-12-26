@@ -13,10 +13,10 @@ export function renderOrderSummary(){
   //generat HTML
 
     let cartSummaryHTML = '';
+    console.log(cart)
     cart.forEach((cartItem)=>{
       const productId = cartItem.productId;
 
-      getProduct(productId);
     const matchingProduct = getProduct(productId);
     
     const deliveryOptionId = cartItem.deliveryOptionId;//the damned "s"
@@ -86,12 +86,12 @@ export function renderOrderSummary(){
         </div>
 
       `;
-      
+      console.log('');
     });
     document.querySelector('.js-order-summary')
         .innerHTML = cartSummaryHTML;
   
-  
+  console.log(cartSummaryHTML);
 
   function deliveryOptionsHTML(matchingProduct,cartItem){
     let html = '';
@@ -131,10 +131,10 @@ export function renderOrderSummary(){
       </div>
       `
     });
-    
+   
     return html;
   };
-
+  
   document.querySelectorAll('.js-delivery-option')
     .forEach ((element)=>{
       element.addEventListener('click',()=>{
@@ -218,6 +218,8 @@ export function renderOrderSummary(){
   //DOM to change the nb of items
   document.querySelector('.js-return-to-home-link')
     .innerHTML = `${updateCartQuantity()} items`;
+
+    
 }
 
 
