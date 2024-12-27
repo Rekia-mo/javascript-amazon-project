@@ -1,7 +1,10 @@
 class Cart {
+  //public proprety (can be acced evry were)
   cartItems;
+  //#privet proprety(only i  side the class)
   #localStorageKey;
 
+  //the code tha came after the class
   constructor(localStorageKey) {
     this.#localStorageKey = localStorageKey;
     this.#loadFromStorage();
