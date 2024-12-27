@@ -13,7 +13,7 @@ export function renderOrderSummary(){
   //generat HTML
 
     let cartSummaryHTML = '';
-    console.log(cart)
+    
     cart.forEach((cartItem)=>{
       const productId = cartItem.productId;
 
@@ -86,13 +86,12 @@ export function renderOrderSummary(){
         </div>
 
       `;
-      console.log('');
+      
     });
     document.querySelector('.js-order-summary')
         .innerHTML = cartSummaryHTML;
   
-  console.log(cartSummaryHTML);
-
+  
   function deliveryOptionsHTML(matchingProduct,cartItem){
     let html = '';
     
