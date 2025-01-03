@@ -34,7 +34,7 @@ class Product {
   getPrice(){
     return (`$${formatCurrency(this.priceCents)}`);
   }
-  //method override(replace the parent's mathod)
+  
   extraInfoHTML(){
     return '';
   }
@@ -52,7 +52,7 @@ class Clothing extends Product{
     super(productDetails);
     this.sizeChartLink = productDetails.sizeChartLink;
   }
-
+  //method override(replace the parent's mathod)
   extraInfoHTML(){
     return `
       <a href = "${this.sizeChartLink}" targat = "_blank" >size chart</a>
@@ -77,6 +77,36 @@ const tshirt = new Clothing({
   sizeChartLink: "images/clothing-size-chart.png"
 }); 
 
+/*
+const date = new Date();
+console.log(date);
+console.log(date.toLocaleTimeString());
+*/
+
+/*
+console.log(this)
+const obj2 ={
+  a:2,
+  b:this.a
+};
+*/
+
+
+/*
+function logThis(){
+  console.log(this);
+}
+logThis();
+//chnge the val of this
+logThis.call('hello');
+
+const objct3 = {
+  method: () =>{
+    console.log(this);
+  }
+};
+objct3.method();
+*/
 
 export const products = [
   {
