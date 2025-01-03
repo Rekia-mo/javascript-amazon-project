@@ -30,7 +30,7 @@ products.forEach((product) => {
       </div>
 
       <div class="product-price">
-        $${product}
+        ${product.getPrice()}
       </div> 
 
       <div class="product-quantity-container">
@@ -47,6 +47,8 @@ products.forEach((product) => {
           <option value="10">10</option>
         </select>
       </div>
+    <!--polymorfism-->
+      ${product.extraInfoHTML()}
 
       <div class="product-spacer"></div>
 

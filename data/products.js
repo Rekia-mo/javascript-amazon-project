@@ -10,8 +10,9 @@ export function getProduct(productId){
     });
     return matchingProduct;
 }
-
+//perent
 class Product {
+  //propretys
   id;
   image;
   name;
@@ -33,7 +34,48 @@ class Product {
   getPrice(){
     return (`$${formatCurrency(this.priceCents)}`);
   }
+  //method override(replace the parent's mathod)
+  extraInfoHTML(){
+    return '';
+  }
 }
+ 
+
+//child
+//inheretance helps us reuse code between classes
+//this means that clothing will get all the proprwtys of product class
+class Clothing extends Product{
+  //propretys that we add
+  sizeChartLink;
+  constructor(productDetails){
+    //to call the constractor of the other class (product)
+    super(productDetails);
+    this.sizeChartLink = productDetails.sizeChartLink;
+  }
+
+  extraInfoHTML(){
+    return `
+      <a href = "${this.sizeChartLink}" targat = "_blank" >size chart</a>
+    `
+  };
+}
+const tshirt = new Clothing({
+  id: "83d4ca15-0f35-48f5-b7a3-1ea210004f2e",
+  image: "images/products/adults-plain-cotton-tshirt-2-pack-teal.jpg",
+  name: "Adults Plain Cotton T-Shirt - 2 Pack",
+  rating: {
+    stars: 4.5,
+    count: 56
+  },
+  priceCents: 799,
+  keywords: [
+    "tshirts",
+    "apparel",
+    "mens"
+  ],
+  type: "clothing",
+  sizeChartLink: "images/clothing-size-chart.png"
+}); 
 
 
 export const products = [
@@ -696,5 +738,9 @@ export const products = [
     ]
   }
 ].map((productDetails)=>{
+  if(productDetails.type === 'clothing' ){
+    return new Clothing (productDetails);
+  }
+
   return new Product(productDetails)
 });
