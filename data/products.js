@@ -112,8 +112,9 @@ export let products = [];
 
 export function loadProducts(fun){
   const xhr = new XMLHttpRequest();
-
+  //load the prodocts list from the server
   xhr.addEventListener('load', ()=>{
+    //convert it frome JSON to js 
     products = JSON.parse(xhr.response).map((productDetails)=>{
       if(productDetails.type === 'clothing' ){
         return new Clothing (productDetails);
