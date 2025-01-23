@@ -107,7 +107,7 @@ const objct3 = {
 };
 objct3.method();
 */
-
+//fech!!!(short cut of XMLHttpRequest)
 export let products = [];
 
 export function loadProducts(fun){
@@ -118,7 +118,7 @@ export function loadProducts(fun){
     products = JSON.parse(xhr.response).map((productDetails)=>{
       if(productDetails.type === 'clothing' ){
         return new Clothing (productDetails);
-      }
+      } 
     
       return new Product(productDetails)
     });

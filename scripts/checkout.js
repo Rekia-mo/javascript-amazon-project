@@ -6,6 +6,22 @@ import { loadCart } from '../data/cart.js';
 //import '../data/cart-class.js';
 //import '../data/backend-practice.js';
 
+//async = make a function return a promise
+/*
+async function loadPage(){
+  console.log('load page');
+
+  await loadProductsFech().then(()=>{
+
+  })
+
+}
+loadPage().then(()=>{
+  console.log('next step')
+})*/
+
+//async is a short cut of promise.then...
+
 //promeses
 //load all at the same time
 Promise.all([
