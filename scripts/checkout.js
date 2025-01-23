@@ -20,7 +20,7 @@ loadPage().then(()=>{
   console.log('next step')
 })*/
 
-//async is a short cut of promise.then...
+//async is a short cut of promise.then...+ try catch for errors
 
 //promeses
 //load all at the same time
@@ -41,6 +41,8 @@ Promise.all([
   renderpaymentSummary();
   renderOrderSummary();
 });
+
+//we can use try cach to cach errors in normal code olso and whenever we get an error it ll skip the rest of the code
 
 /*
 //one by one
